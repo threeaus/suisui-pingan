@@ -1,7 +1,7 @@
 # 名画原图来源
 
 全部取自维基共享资源（Wikimedia Commons）的 1280 像素宽缩略图，页面上的授权标注均为 **Public domain**（查询日期 2026-11-27，经 Commons API `extmetadata.LicenseShortName` 读取）。
-原图放在 `tools/src/<id>.jpg`，不随游戏发布；游戏里只有由它们生成的矢量数据。
+原图放在 `tools/src/<id>.jpg`，只供流水线使用；游戏本身（index.html）里只有由它们生成的矢量数据。
 
 | id | 作品 | 作者 / 年代 | Commons 标注的来源 | 原始分辨率 | 文件页 |
 |---|---|---|---|---|---|
@@ -18,7 +18,7 @@
 ## 重新生成
 
 ```
-python3 -I tools/build_pics.py            # 生成四幅并注入 index.html
+python3 -I tools/build_pics.py            # 生成全部七幅并注入 index.html
 tools/shot.sh <序号> <完成度0~1> out.png   # 让游戏渲染一幅并导出
 python3 -I tools/verify.py tools/out/<id>_ref.png 新版=tools/out/<id>_game.png
 ```
